@@ -173,9 +173,10 @@ class clean extends \local_datacleaner\clean {
      * cron_run_inner_scheduled_task().
      *
      * @param \core\task\scheduled_task $task The task to run.
+     * @param int $timeout Seconds to wait for the task lock.
      * @return bool True if the task ran, false if its lock could not be acquired.
      */
-    public static function run_scheduled_task_with_locking(\core\task\scheduled_task $task): bool {
+    public static function run_scheduled_task_with_locking(\core\task\scheduled_task $task, int $timeout = 10): bool {
         global $CFG;
 
         $cronlockfactory = \core\lock\lock_config::get_lock_factory('cron');
@@ -184,7 +185,7 @@ class clean extends \local_datacleaner\clean {
         // so we contend on the same per-task lock as a real cron run.
         $classname = '\\' . get_class($task);
 
-        if (!$lock = $cronlockfactory->get_lock($classname, 10)) {
+        if (!$lock = $cronlockfactory->get_lock($classname, $timeout)) {
             self::debug("Could not obtain lock to run scheduled task: {$classname}");
             return false;
         }
