@@ -265,7 +265,7 @@ final class clean_test extends \advanced_testcase {
 
         ob_start();
         try {
-            $result = clean::run_scheduled_task_with_locking($task);
+            $result = clean::run_scheduled_task_with_locking($task, 0);
         } finally {
             ob_end_clean();
             $lock->release();
