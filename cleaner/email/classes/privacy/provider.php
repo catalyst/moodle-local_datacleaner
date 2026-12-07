@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace cleaner_email\privacy;
+
 use core_privacy\local\metadata\null_provider;
 use core_privacy\local\legacy_polyfill;
 

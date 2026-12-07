@@ -18,7 +18,6 @@ namespace local_datacleaner\plugininfo;
 
 use core\plugininfo\base;
 
-
 /**
  * Cleaner plugin info class.
  *
