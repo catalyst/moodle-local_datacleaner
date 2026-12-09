@@ -15,6 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace cleaner_scheduled_tasks\form;
+
 use html_writer;
 use moodleform;
 

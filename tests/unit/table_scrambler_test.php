@@ -25,7 +25,7 @@ defined('MOODLE_INTERNAL') || die();
  * @copyright   2016 Daniel Thee Roperto <daniel.roperto@catalyst-au.net>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class local_datacleaner_table_scrambler_test extends advanced_testcase {
+final class table_scrambler_test extends advanced_testcase {
     public function provider_for_it_creates_sorted_temporary_tables(): array {
         return [
             'unrepeated' => [
@@ -114,7 +114,7 @@ class local_datacleaner_table_scrambler_test extends advanced_testcase {
      * @param array $expectedlast Expected data in the temporary last name table.
      * @return void
      */
-    public function test_it_creates_sorted_temporary_tables($inputdata, $expectedfirst, $expectedlast) {
+    public function test_it_creates_sorted_temporary_tables($inputdata, $expectedfirst, $expectedlast): void {
         global $DB;
         $this->resetAfterTest(true);
 
@@ -142,7 +142,7 @@ class local_datacleaner_table_scrambler_test extends advanced_testcase {
         $DB->get_manager()->drop_table($table);
     }
 
-    public function test_it_requires_a_table_name_and_fields() {
+    public function test_it_requires_a_table_name_and_fields(): void {
         $scrambler = new table_scrambler('table', ['name', 'address']);
         self::assertSame('table', $scrambler->get_table());
         self::assertSame(['name', 'address'], $scrambler->get_fields_to_scramble());
@@ -158,7 +158,7 @@ class local_datacleaner_table_scrambler_test extends advanced_testcase {
      * @param array $expected Expected table data after scrambling.
      * @return void
      */
-    public function test_it_scrambles_names($except, $expected) {
+    public function test_it_scrambles_names($except, $expected): void {
         global $DB;
         $this->resetAfterTest(true);
 
@@ -259,7 +259,7 @@ class local_datacleaner_table_scrambler_test extends advanced_testcase {
         table_scrambler::get_prime_after(999999);
     }
 
-    public function test_the_2_prime_factors_for_14351_are_113_127() {
+    public function test_the_2_prime_factors_for_14351_are_113_127(): void {
         $factors = table_scrambler::get_prime_factors(2, 14351);
         $product = array_product($factors);
         self::assertGreaterThanOrEqual(113 * 127, $product);
@@ -277,7 +277,7 @@ class local_datacleaner_table_scrambler_test extends advanced_testcase {
      * @param int $expected Expected next prime.
      * @return void
      */
-    public function test_the_next_prime_after($number, $expected) {
+    public function test_the_next_prime_after($number, $expected): void {
         $next = table_scrambler::get_prime_after($number);
         self::assertSame($expected, $next);
     }
@@ -293,7 +293,7 @@ class local_datacleaner_table_scrambler_test extends advanced_testcase {
      * @param int[] $expected Expected array of prime factors.
      * @return void
      */
-    public function test_the_prime_factors($count, $number, $expected) {
+    public function test_the_prime_factors($count, $number, $expected): void {
         $factors = table_scrambler::get_prime_factors($count, $number);
         self::assertSame($expected, $factors);
     }
