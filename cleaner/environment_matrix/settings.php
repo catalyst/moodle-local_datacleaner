@@ -28,7 +28,8 @@ if (!defined('MOODLE_INTERNAL')) {
 
 $settings = null;
 
-if (!$hassiteconfig) { // Needs this condition or there is error on login page.
+// Needs this condition or there is error on login page.
+if (!$hassiteconfig) {
     return;
 }
 
