@@ -356,7 +356,8 @@ class schema_add_cascade_delete extends clean {
         // Iterate over tables in the schema ...
         foreach ($schema->getTables() as $table) {
             $tablename = $table->getName();
-            if ($tablename == $parent) { // Skip self.
+            // Skip self.
+            if ($tablename == $parent) {
                 continue;
             }
             $fields = $table->getFields();

@@ -26,7 +26,8 @@ if (!defined('MOODLE_INTERNAL')) {
     die('Direct access to this script is forbidden.'); // It must be included from a Moodle page.
 }
 
-if (!$hassiteconfig) { // Needs this condition or there is error on login page.
+// Needs this condition or there is error on login page.
+if (!$hassiteconfig) {
     return;
 }
 
