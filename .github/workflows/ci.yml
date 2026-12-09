@@ -9,3 +9,5 @@ jobs:
     with:
       disable_behat: true
     secrets: inherit
+    permissions:
+      contents: write
