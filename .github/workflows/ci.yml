@@ -10,3 +10,5 @@ jobs:
       disable_behat: true
       enable_composer_publish: true
     secrets: inherit
+    permissions:
+      contents: write
