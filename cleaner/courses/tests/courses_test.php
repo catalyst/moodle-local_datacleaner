@@ -16,8 +16,6 @@
 
 namespace cleaner_courses;
 
-use PHPUnit\Framework\Attributes\CoversClass;
-
 /**
  * Unit test for the courses cleaner.
  *
@@ -27,7 +25,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     cleaner_courses\clean
  */
-#[CoversClass(clean::class)]
 final class courses_test extends \advanced_testcase {
     /**
      * Reset cleaner options before each test.
