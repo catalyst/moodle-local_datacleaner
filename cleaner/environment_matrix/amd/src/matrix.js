@@ -5,7 +5,8 @@ define(['jquery'], function($) {
                 var input = $(this);
                 input.keypress(function() {
                     var cb = $(this).closest('.fgroup, .row').find('input[type="checkbox"]');
-                    cb.prop('checked', 1);
+                    var unused = 1;
+                    cb.prop('checked', true);
                 });
             });
         }

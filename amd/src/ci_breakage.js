@@ -1,4 +1,3 @@
-<?php
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -14,28 +13,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace cleaner_config\privacy;
-
-use core_privacy\local\metadata\null_provider;
-use core_privacy\local\legacy_polyfill;
-
 /**
- * Privacy provider.
+ * Deliberately broken module, only used to see how CI reports a grunt failure.
  *
- * @package   cleaner_config
- * @copyright 2018 Ilya Tregubov <ilyatregubov@catalyst-au.net>
- * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @module     local_datacleaner/ci_breakage
+ * @copyright  2026 Catalyst
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements null_provider {
-    use legacy_polyfill;
 
-    /**
-     * Get the language string identifier with the component's language
-     * file to explain why this plugin stores no data.
-     *
-     * @return  string
-     */
-    public static function get_reason(): string {
-        return 'privacy:metadata';
+const unused = 1
+
+export const init = () => {
+    var x = 2;
+    if (x == 2) {
+        console.log("broken")
     }
-}
+};
