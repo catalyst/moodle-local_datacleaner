@@ -5,3 +5,7 @@
 ### Added
 
 - Declare the `Catalyst core plugins` package in version.php, including for all the cleaner sub-plugins.
+
+### Fixed
+
+- Load the admin plugins page faster when there are many course categories.
