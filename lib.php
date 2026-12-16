@@ -38,7 +38,17 @@ function local_datacleaner_get_categories() {
 
     if (is_null($categories)) {
         // Fetch from database.
-        $categories = $DB->get_records('course_categories');
+        // Preload the contexts too, so context_coursecat::instance() doesn't query once per category.
+        $ctxfields = context_helper::get_preload_record_columns_sql('ctx');
+        $categories = $DB->get_records_sql(
+            "SELECT cc.*, $ctxfields
+               FROM {course_categories} cc
+          LEFT JOIN {context} ctx ON ctx.instanceid = cc.id AND ctx.contextlevel = :level",
+            ['level' => CONTEXT_COURSECAT]
+        );
+        foreach ($categories as $category) {
+            context_helper::preload_from_record($category);
+        }
 
         // Sort by path.
         usort($categories, function ($a, $b) {
