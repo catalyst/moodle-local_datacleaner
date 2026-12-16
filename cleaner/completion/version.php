@@ -24,8 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2015122204;
-$plugin->release   = 2015122204;
+$plugin->version   = 2015122205;
+$plugin->release   = 2015122205;
+$plugin->package = 'Catalyst core plugins';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2011120500; // Moodle 2.2 release and upwards.
 $plugin->component = 'cleaner_completion';
