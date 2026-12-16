@@ -24,8 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2019072902;
-$plugin->release   = 2019072902;
+$plugin->version   = 2019072903;
+$plugin->release   = 2019072903;
+$plugin->package = 'Catalyst core plugins';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2013111800; // Moodle 2.6 release and upwards.
 $plugin->component = 'cleaner_custom_sql_post';

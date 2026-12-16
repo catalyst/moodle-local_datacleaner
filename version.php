@@ -24,8 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2022020318;
-$plugin->release   = 2022020318;
+$plugin->version   = 2022020319;
+$plugin->release   = 2022020319;
+$plugin->package = 'Catalyst core plugins';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2021051700; // Moodle 3.11 release and upwards.
 $plugin->supported = [311, 405];
