@@ -24,8 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2025010100;
-$plugin->release   = 2025010100;
+$plugin->version   = 2025010101;
+$plugin->release   = 2025010101;
+$plugin->package = 'Catalyst core plugins';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2011120500; // Moodle 2.2 release and upwards.
 $plugin->component = 'cleaner_tasklogs';
