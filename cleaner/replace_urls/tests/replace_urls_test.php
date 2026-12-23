@@ -16,6 +16,7 @@
 
 use cleaner_replace_urls\clean;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Unit tests for replace_urls
@@ -58,8 +59,8 @@ final class replace_urls_test extends advanced_testcase {
 
     /**
      * Regression test for old functions
-     * @group test_replace_url
      */
+    #[Group('test_replace_url')]
     public function test_replace_url(): void {
         global $DB;
 
@@ -83,9 +84,8 @@ final class replace_urls_test extends advanced_testcase {
      * The bug was an inner foreach reusing the outer $column variable, causing the
      * wysiwyg scan to only run once (on the last outer iteration) and silently corrupt
      * earlier columns — so content-type fields were never cleaned.
-     *
-     * @group test_replace_wysiwyg
      */
+    #[Group('test_replace_wysiwyg')]
     public function test_replace_wysiwyg(): void {
         global $DB;
 
@@ -118,8 +118,8 @@ final class replace_urls_test extends advanced_testcase {
 
     /**
      * Test the replace without newsite
-     * @group without
      */
+    #[Group('without')]
     public function test_replace_url_with_wwwroot(): void {
         global $DB, $CFG;
 
